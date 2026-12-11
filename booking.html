@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặt lịch khám - ClinicCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="topbar"><div class="container"><span>ClinicCare | Cổng thông tin bệnh nhân</span><span>Hỗ trợ đặt lịch trực tuyến</span></div></div>
+<header class="navbar"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-mark">✚</span>ClinicCare</a><nav class="nav-links"><a href="index.html">Trang chủ</a><a class="active" href="booking.html">Đặt lịch khám</a><a href="admin.html">Quản lý lịch</a><a href="dashboard.html">Thống kê</a></nav></div></header>
+<main class="container">
+<div class="page-head"><h1>Đăng ký lịch khám bệnh</h1><p>Vui lòng điền đầy đủ thông tin bên dưới để tạo lịch hẹn.</p></div>
+<div class="form-layout">
+<section class="panel">
+<h2>Thông tin bệnh nhân</h2><p class="panel-sub">Các trường có dấu * là bắt buộc.</p>
+<form id="bookingForm" novalidate>
+<div class="form-grid">
+<div class="field full"><label for="fullName">Họ và tên bệnh nhân *</label><input id="fullName" name="fullName" type="text" placeholder="Ví dụ: Nguyễn Văn An" maxlength="80" required><span class="error" id="nameError"></span></div>
+<div class="field"><label for="phone">Số điện thoại *</label><input id="phone" name="phone" type="tel" placeholder="0xxxxxxxxx" maxlength="10" required><span class="hint">Gồm 10 chữ số và bắt đầu bằng số 0.</span><span class="error" id="phoneError"></span></div>
+<div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" placeholder="example@email.com" required><span class="error" id="emailError"></span></div>
+<div class="field"><label for="department">Khoa khám *</label><select id="department" required><option value="">-- Chọn khoa khám --</option><option>Nội</option><option>Ngoại</option><option>Nhi</option><option>Răng Hàm Mặt</option></select><span class="error" id="departmentError"></span></div>
+<div class="field"><label for="date">Ngày khám *</label><input id="date" type="date" required><span class="error" id="dateError"></span></div>
+<div class="field"><label for="slot">Khung giờ khám *</label><select id="slot" required><option value="">-- Chọn khung giờ --</option><option value="08:00 - 11:30">Sáng: 08:00 - 11:30</option><option value="13:30 - 17:00">Chiều: 13:30 - 17:00</option></select><span class="error" id="slotError"></span></div>
+<div class="field full"><label for="symptoms">Triệu chứng bệnh *</label><textarea id="symptoms" placeholder="Mô tả triệu chứng hoặc lý do đi khám..." required maxlength="1000"></textarea><span class="error" id="symptomsError"></span></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">✓ Đặt lịch khám</button><button class="btn secondary" type="reset">Nhập lại</button></div>
+</form>
+</section>
+<aside class="side-note"><h3>📌 Hướng dẫn đặt lịch</h3><p>Vui lòng kiểm tra thông tin trước khi gửi đăng ký.</p><ul><li>Điền họ tên và thông tin liên hệ chính xác.</li><li>Chọn ngày khám từ hôm nay trở đi.</li><li>Chọn một trong hai khung giờ khám.</li><li>Lưu lại mã lịch hẹn sau khi đăng ký.</li></ul><div class="notice" style="background:#ffffff20;color:#fff">Mã lịch hẹn có dạng CC-XXXX-DDMMYYYY.</div></aside>
+</div></main>
+<footer class="footer"><div class="container"><span>© 2026 ClinicCare</span><span>Dữ liệu được lưu trong LocalStorage của trình duyệt.</span></div></footer>
+<div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal"><div class="modal-check">✓</div><h2 id="modalTitle">Đặt lịch thành công!</h2><p>Lịch hẹn của bạn đã được lưu. Vui lòng ghi nhớ mã lịch bên dưới để tra cứu.</p><div class="code-box" id="appointmentCode"></div><p id="appointmentSummary"></p><button class="btn" id="closeModal" type="button">Đã hiểu</button></div>
+</div>
+<script src="js/booking.js"></script>
+</body></html>

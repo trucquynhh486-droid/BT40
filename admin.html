@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Quản lý lịch hẹn - ClinicCare</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="topbar"><div class="container"><span>ClinicCare | Khu vực quản lý</span><span>Quản lý và tra cứu lịch hẹn bệnh nhân</span></div></div>
+<header class="navbar"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-mark">✚</span>ClinicCare</a><nav class="nav-links"><a href="index.html">Trang chủ</a><a href="booking.html">Đặt lịch khám</a><a class="active" href="admin.html">Quản lý lịch</a><a href="dashboard.html">Thống kê</a></nav></div></header>
+<main class="container">
+<div class="page-head"><h1>Tra cứu & quản lý lịch hẹn</h1><p>Tìm kiếm, cập nhật trạng thái và sắp xếp danh sách lịch khám.</p></div>
+<div class="stats-grid" id="quickStats"></div>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Danh sách lịch hẹn</h2><p class="panel-sub" style="margin:5px 0 0">Dữ liệu được đồng bộ từ LocalStorage trên trình duyệt hiện tại.</p></div><button class="btn secondary small" id="exportBtn">↓ Xuất CSV</button></div>
+<div class="admin-toolbar toolbar">
+<input id="searchInput" type="search" placeholder="Tìm theo mã lịch hoặc số điện thoại...">
+<select id="departmentFilter"><option value="">Tất cả khoa khám</option><option>Nội</option><option>Ngoại</option><option>Nhi</option><option>Răng Hàm Mặt</option></select>
+<select id="sortSelect"><option value="asc">Ngày khám: tăng dần</option><option value="desc">Ngày khám: giảm dần</option></select>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Mã lịch hẹn</th><th>Họ tên</th><th>Số điện thoại</th><th>Khoa</th><th>Ngày giờ khám</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="appointmentBody"></tbody></table></div>
+<div id="emptyMessage" class="empty" hidden>Chưa có lịch hẹn phù hợp.</div>
+</section>
+</main>
+<footer class="footer"><div class="container"><span>© 2026 ClinicCare</span><span>Trang quản lý lịch hẹn</span></div></footer>
+<div class="modal-backdrop" id="detailModal"><div class="modal" style="text-align:left"><h2>Chi tiết lịch hẹn</h2><div id="detailContent"></div><button class="btn" id="closeDetail" style="width:100%;margin-top:12px">Đóng</button></div></div>
+<script src="js/admin.js"></script>
+</body></html>
